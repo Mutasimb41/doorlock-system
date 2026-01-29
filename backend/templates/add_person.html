@@ -1,0 +1,253 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Add Person</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.12);
+      --text: #e8eefc;
+      --muted: rgba(232,238,252,0.7);
+      --shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 10% 10%, #1b2a5a 0%, transparent 60%),
+        radial-gradient(900px 600px at 90% 10%, #2a1b5a 0%, transparent 55%),
+        var(--bg);
+    }
+
+    /* Top navbar */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,0.75);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display:flex;
+      gap: 12px;
+      align-items:center;
+      justify-content: space-between;
+    }
+    .brand{
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .badge{
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+    }
+    .menu{
+      display:flex;
+      gap:10px;
+      flex-wrap: wrap;
+    }
+    .menu a{
+      text-decoration:none;
+      color: var(--text);
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      border-radius: 999px;
+      transition: 0.15s ease;
+    }
+    .menu a:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.10);
+    }
+    .menu a.active{
+      border-color: rgba(255,255,255,0.30);
+      background: rgba(255,255,255,0.16);
+    }
+
+    .container{
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 16px 32px;
+    }
+
+    .card{
+      margin-top: 18px;
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-row{
+      display:flex;
+      align-items:flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    h2{
+      margin: 6px 0 0;
+      font-size: 24px;
+    }
+
+    .sub{
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .error{
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 77, 77, 0.35);
+      background: rgba(255, 77, 77, 0.10);
+      color: #ffd2d2;
+      font-weight: 700;
+    }
+
+    /* Form controls */
+    .form{
+      margin-top: 14px;
+      max-width: 520px;
+    }
+
+    label{
+      display:block;
+      margin: 12px 0 6px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    input, select{
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus{
+      border-color: rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-top: 14px;
+    }
+
+    button{
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.12);
+      color: var(--text);
+      font-weight: 800;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background: rgba(255,255,255,0.18);
+      transform: translateY(-1px);
+    }
+
+    .link-muted{
+      text-decoration:none;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+    }
+
+    .link-muted:hover{
+      color: var(--text);
+      border-color: var(--border);
+      background: rgba(255,255,255,0.06);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="topbar">
+    <div class="nav">
+      <div class="brand">
+        NK Door Lock <span class="badge">Add Person</span>
+      </div>
+
+      <div class="menu">
+        <a href="/dashboard/events/live">Live</a>
+        <a href="/dashboard/events/search">Search</a>
+
+        <!-- current page highlighted -->
+        <a class="active" href="/dashboard/persons/add">Add Person</a>
+
+        <a href="/dashboard/credentials/assign">Assign Card</a>
+        <a href="/dashboard/doors">Doors</a>
+        <a href="/logout">Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div class="header-row">
+        <div>
+          <h2>Add Person</h2>
+          <div class="sub">Create a new person record (then you can assign a card).</div>
+        </div>
+      </div>
+
+      {% if error %}
+        <div class="error">{{ error }}</div>
+      {% endif %}
+
+      <form class="form" method="post" action="/dashboard/persons/add">
+        <label>Name</label>
+        <input name="name" required />
+
+        <label>Type</label>
+        <select name="type" required>
+          <option value="student">student</option>
+          <option value="staff">staff</option>
+        </select>
+
+        <label>Code (student/staff id)</label>
+        <input name="code" required />
+
+        <div class="actions">
+          <button type="submit">Save</button>
+          <a class="link-muted" href="/dashboard/events/live">Back</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>NK Door Lock Dashboard Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.15);
+      --text: #e8eefc;
+      --muted: rgba(232,238,252,0.65);
+      --shadow: 0 18px 40px rgba(0,0,0,0.45);
+      --danger: rgba(255,77,77,0.18);
+      --danger-b: rgba(255,77,77,0.35);
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% 10%, #1b2a5a 0%, transparent 60%),
+        radial-gradient(900px 600px at 85% 15%, #2a1b5a 0%, transparent 55%),
+        var(--bg);
+    }
+
+    .login-card{
+      width:100%;
+      max-width:420px;
+      padding:28px;
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      box-shadow: var(--shadow);
+    }
+
+    h1{
+      margin:0;
+      font-size:26px;
+      text-align:center;
+      letter-spacing:0.4px;
+    }
+
+    .subtitle{
+      text-align:center;
+      margin-top:6px;
+      font-size:13px;
+      color: var(--muted);
+    }
+
+    .error{
+      margin-top:16px;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid var(--danger-b);
+      background: var(--danger);
+      color:#ffd2d2;
+      font-weight:700;
+      text-align:center;
+    }
+
+    form{
+      margin-top:22px;
+    }
+
+    label{
+      display:block;
+      margin:14px 0 6px;
+      font-size:13px;
+      font-weight:800;
+      color: var(--muted);
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      outline:none;
+      font-size:14px;
+    }
+
+    input:focus{
+      border-color: rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.10);
+    }
+
+    button{
+      margin-top:22px;
+      width:100%;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,0.14);
+      color: var(--text);
+      font-weight:900;
+      font-size:15px;
+      cursor:pointer;
+      transition:0.15s ease;
+    }
+
+    button:hover{
+      background: rgba(255,255,255,0.22);
+      transform: translateY(-1px);
+    }
+
+    .footer{
+      margin-top:18px;
+      text-align:center;
+      font-size:12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-card">
+    <h1>NK Door Lock</h1>
+    <div class="subtitle">Dashboard Login</div>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/login">
+      <label>Username</label>
+      <input name="username" placeholder="admin" required>
+
+      <label>Password</label>
+      <input type="password" name="password" required>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="footer">
+      Secure Access Control System
+    </div>
+  </div>
+
+</body>
+</html>

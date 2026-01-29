@@ -1,0 +1,319 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Live Events</title>
+
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.12);
+      --text: #e8eefc;
+      --muted: rgba(232,238,252,0.7);
+      --shadow: 0 12px 30px rgba(0,0,0,0.35);
+
+      --ok: #19d27c;
+      --bad: #ff4d4d;
+    }
+
+    * { box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 10% 10%, #1b2a5a 0%, transparent 60%),
+        radial-gradient(900px 600px at 90% 10%, #2a1b5a 0%, transparent 55%),
+        var(--bg);
+    }
+
+    /* Top navbar */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,0.75);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display:flex;
+      gap: 12px;
+      align-items:center;
+      justify-content: space-between;
+    }
+    .brand{
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .badge{
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+    }
+    .menu{
+      display:flex;
+      gap:10px;
+      flex-wrap: wrap;
+    }
+    .menu a{
+      text-decoration:none;
+      color: var(--text);
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      border-radius: 999px;
+      transition: 0.15s ease;
+    }
+    .menu a:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.10);
+    }
+    .menu a.active{
+      border-color: rgba(255,255,255,0.30);
+      background: rgba(255,255,255,0.16);
+    }
+
+    .container{
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 16px 32px;
+    }
+
+    .card{
+      margin-top: 18px;
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+    .header-row{
+      display:flex;
+      align-items:flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h2{
+      margin: 6px 0 0;
+      font-size: 24px;
+    }
+    .sub{
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .table-wrap{
+      margin-top: 14px;
+      overflow: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table{
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+      background: rgba(255,255,255,0.04);
+    }
+    thead th{
+      text-align: left;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.07);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+    }
+    tbody td{
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    tbody tr:hover{
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* Your existing new-row flash */
+    tr.new-row { animation: flash 1s ease-in-out; }
+    @keyframes flash { 0% { background: #fff7c2; } 100% { background: transparent; } }
+
+    /* Status pills + blinking */
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+    }
+    .dot{
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--muted);
+    }
+
+    .pill.granted{ border-color: rgba(25,210,124,0.35); color: var(--ok); }
+    .pill.granted .dot{ background: var(--ok); }
+
+    .pill.denied{ border-color: rgba(255,77,77,0.35); color: var(--bad); }
+    .pill.denied .dot{ background: var(--bad); }
+
+    @keyframes blinkSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .blink { animation: blinkSoft 1.1s infinite; }
+    .denied.blink { animation-duration: 0.85s; } /* denied blink faster */
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="topbar">
+    <div class="nav">
+      <div class="brand">
+        NK Door Lock <span class="badge">Live</span>
+      </div>
+
+      <div class="menu">
+        <!-- Active means: highlight this link because you are on live events page -->
+        <a class="active" href="/dashboard/events/live">Live</a>
+
+        <a href="/dashboard/events/search">Search</a>
+        <a href="/dashboard/persons/add">Add Person</a>
+        <a href="/dashboard/credentials/assign">Assign Card</a>
+        <a href="/dashboard/doors">Doors</a>
+        <a href="/logout">Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div class="header-row">
+        <div>
+          <h2>Live Events <span class="badge">latest 50</span></h2>
+          <div class="sub" id="last-updated">Last updated: -</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Door</th>
+              <th>Card UID</th>
+              <th>Person</th>
+              <th>Result</th>
+              <th>Direction</th>
+            </tr>
+          </thead>
+
+          <tbody id="events-body">
+            {% for e in events %}
+            {% set res = (e.result or "")|upper %}
+            <tr>
+              <td>{{ e.event_time }}</td>
+              <td>{{ doors.get(e.door_id).door_name if doors.get(e.door_id) else e.door_id }}</td>
+              <td>{{ e.card_uid }}</td>
+              <td>
+                {% if e.person_id and persons.get(e.person_id) %}
+                  {{ persons.get(e.person_id).name }} ({{ persons.get(e.person_id).code }})
+                {% else %}
+                  Unknown
+                {% endif %}
+              </td>
+              <td>
+                {% if res == "GRANTED" %}
+                  <span class="pill granted blink"><span class="dot"></span>GRANTED</span>
+                {% else %}
+                  <span class="pill denied blink"><span class="dot"></span>DENIED</span>
+                {% endif %}
+              </td>
+              <td><span class="pill"><span class="dot"></span>{{ e.direction }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+<script>
+  let lastTopId = null;
+
+  function formatTime(iso) {
+    if (!iso) return "-";
+    const d = new Date(iso);
+    return d.toLocaleString();
+  }
+
+  async function refreshEvents() {
+    try {
+      const res = await fetch("/dashboard/live-events.json?limit=50", { cache: "no-store" });
+      if (!res.ok) return;
+
+      const data = await res.json();
+      const tbody = document.getElementById("events-body");
+
+      if (!Array.isArray(data)) return;
+
+      const topId = data.length ? data[0].id : null;
+      const isNew = (lastTopId !== null && topId !== null && topId !== lastTopId);
+
+      tbody.innerHTML = "";
+      data.forEach((e, idx) => {
+        const tr = document.createElement("tr");
+        if (isNew && idx === 0) tr.classList.add("new-row");
+
+        const personText = e.person_name
+          ? `${e.person_name} (${e.person_code || "-"})`
+          : "Unknown";
+
+        const r = (e.result || "").toUpperCase();
+        const pillClass = r === "GRANTED" ? "pill granted" : "pill denied blink";
+        const pillText  = r === "GRANTED" ? "GRANTED" : "DENIED";
+
+        tr.innerHTML = `
+          <td>${formatTime(e.event_time)}</td>
+          <td>${e.door_name || e.door_id}</td>
+          <td>${e.card_uid || ""}</td>
+          <td>${personText}</td>
+          <td><span class="${pillClass}"><span class="dot"></span>${pillText}</span></td>
+          <td><span class="pill"><span class="dot"></span>${e.direction || ""}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      lastTopId = topId;
+      document.getElementById("last-updated").innerText =
+        "Last updated: " + new Date().toLocaleTimeString();
+    } catch (err) {
+      // silent
+    }
+  }
+
+  refreshEvents();
+  setInterval(refreshEvents, 2000);
+</script>
+
+</body>
+</html>
